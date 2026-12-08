@@ -1,0 +1,14 @@
+/* ShieldFlow General Cosmetic Ad Hiding (active unless html.ab-disabled) */
+
+html:not(.ab-disabled) ins.adsbygoogle,
+html:not(.ab-disabled) [id^="google_ads_iframe_"],
+html:not(.ab-disabled) [id^="div-gpt-ad-"],
+html:not(.ab-disabled) iframe[src*="doubleclick.net"],
+html:not(.ab-disabled) iframe[src*="googlesyndication.com"],
+html:not(.ab-disabled) .taboola-widget,
+html:not(.ab-disabled) #taboola-below-article-thumbnails,
+html:not(.ab-disabled) .OUTBRAIN,
+html:not(.ab-disabled) [data-ad-slot],
+html:not(.ab-disabled) [data-ad-client] {
+  display: none !important;
+}

@@ -1,0 +1,5 @@
+! Custom user filter rules (one per line)
+! Examples:
+!   ||ads.example.com^
+!   @@||trusted.example.com^
+! You can also append via: go run . add-rule "||ads.example.com^"

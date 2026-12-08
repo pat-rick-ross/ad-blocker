@@ -1,0 +1,15 @@
+! ShieldFlow YouTube Ad & Tracking Rules
+! Note: Do NOT block googlevideo.com directly, as regular video streams use it.
+
+||youtube.com/pagead/$domain=youtube.com
+||youtube.com/ptracking$domain=youtube.com
+||youtube.com/api/stats/ads$domain=youtube.com
+||youtube.com/get_midroll_info$domain=youtube.com
+||youtube.com/error_204?*&ad$domain=youtube.com
+||s.youtube.com/api/stats/ads$domain=youtube.com
+||googleads.g.doubleclick.net^$domain=youtube.com
+||ad.doubleclick.net^$domain=youtube.com
+||static.doubleclick.net^$domain=youtube.com
+||pagead2.googlesyndication.com^$domain=youtube.com
+||tpc.googlesyndication.com^$domain=youtube.com
+||youtube.com/youtubei/v1/log_event$ping,domain=youtube.com

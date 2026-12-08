@@ -1,0 +1,21 @@
+/* ShieldFlow YouTube Cosmetic Filters (active unless html.ab-disabled) */
+
+html:not(.ab-disabled) ytd-ad-slot-renderer,
+html:not(.ab-disabled) ytd-in-feed-ad-layout-renderer,
+html:not(.ab-disabled) ytd-banner-promo-renderer,
+html:not(.ab-disabled) ytd-statement-banner-renderer,
+html:not(.ab-disabled) ytd-promoted-sparkles-web-renderer,
+html:not(.ab-disabled) ytd-promoted-sparkles-text-search-renderer,
+html:not(.ab-disabled) ytd-display-ad-renderer,
+html:not(.ab-disabled) ytd-companion-slot-renderer,
+html:not(.ab-disabled) ytd-action-companion-ad-renderer,
+html:not(.ab-disabled) ytd-player-legacy-desktop-watch-ads-renderer,
+html:not(.ab-disabled) ytm-promoted-sparkles-web-renderer,
+html:not(.ab-disabled) #player-ads,
+html:not(.ab-disabled) #masthead-ad,
+html:not(.ab-disabled) .ytp-ad-module,
+html:not(.ab-disabled) .ytp-ad-overlay-container,
+html:not(.ab-disabled) .ytd-merch-shelf-renderer,
+html:not(.ab-disabled) ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer) {
+  display: none !important;
+}

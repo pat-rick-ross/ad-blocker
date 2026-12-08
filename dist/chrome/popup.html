@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldFlow Ad Blocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="ShieldFlow" class="logo" />
+        <div>
+          <h1>ShieldFlow</h1>
+          <span id="status-pill" class="pill pill-active">Active</span>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause ShieldFlow globally">
+        <input type="checkbox" id="global-toggle" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="site-card">
+      <div class="site-info">
+        <span class="label">Current Site</span>
+        <strong id="site-host">—</strong>
+      </div>
+      <button id="site-toggle-btn" class="btn btn-secondary" disabled>
+        Pause on site
+      </button>
+    </section>
+
+    <div id="reload-banner" class="reload-banner hidden">
+      <span>Settings updated.</span>
+      <button id="reload-tab-btn" class="btn-link">Reload tab</button>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-value" id="stat-tab">0</span>
+        <span class="stat-label">This Tab</span>
+      </div>
+      <div class="stat-box accent">
+        <span class="stat-value" id="stat-yt">0</span>
+        <span class="stat-label">YT Ads</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value" id="stat-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Block Custom Domain</h2>
+      <form id="custom-block-form" class="input-row">
+        <input
+          type="text"
+          id="custom-domain-input"
+          placeholder="e.g. ads.example.com"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Block</button>
+      </form>
+      <p id="form-error" class="error-text hidden"></p>
+      <ul id="custom-blocks-list" class="chip-list"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Paused Sites</h2>
+        <button id="reset-stats-btn" class="btn-link">Reset stats</button>
+      </div>
+      <ul id="allowlist" class="chip-list"></ul>
+      <p id="allowlist-empty" class="muted">No paused sites.</p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

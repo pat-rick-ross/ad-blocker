@@ -1,0 +1,93 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "ShieldFlow Ad Blocker"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "all_frames": true,
+      "js": [
+        "content/yt_main.js"
+      ],
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "all_frames": true,
+      "css": [
+        "content/yt_cosmetic.css"
+      ],
+      "js": [
+        "content/yt_content.js"
+      ],
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "css": [
+        "content/cosmetic_general.css"
+      ],
+      "exclude_matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*"
+      ],
+      "js": [
+        "content/cosmetic_general.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "enabled": true,
+        "id": "general_ads",
+        "path": "rules/general.json"
+      },
+      {
+        "enabled": true,
+        "id": "youtube_ads",
+        "path": "rules/youtube.json"
+      }
+    ]
+  },
+  "description": "Lightweight Go-built ad and YouTube video ad blocker for Chrome and Firefox.",
+  "host_permissions": [
+    "\u003call_urls\u003e"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "ShieldFlow Ad Blocker",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs",
+    "declarativeNetRequestFeedback"
+  ],
+  "version": "1.0.0"
+}
